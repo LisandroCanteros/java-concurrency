@@ -25,6 +25,15 @@ public class CompletableFutureExample {
 
         CompletableFuture<String> a = CompletableFuture.supplyAsync(CompletableFutureExample::serviceA);
         CompletableFuture<String> b = CompletableFuture.supplyAsync(CompletableFutureExample::serviceB);
+        
+        /*  this one isnt optimal because it blocks the main thread until both a and b are done, 
+            defeating the purpose of using CompletableFuture
+            also it doesnt handle exceptions or timeouts, so if either service takes too long or fails, 
+            the whole thing will fail without a fallback 
+        */
+        //String ra = a.join();
+        //String rb = b.join();
+        //String result = ra + "-" + rb;
 
         String result = a.thenCombine(b, (ra, rb) -> ra + "-" + rb)
             .orTimeout(2, TimeUnit.SECONDS)

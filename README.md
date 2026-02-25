@@ -26,6 +26,27 @@ Demonstrates composing asynchronous operations using `CompletableFuture` with ti
 - **Solution**: Fluent API for combining futures, setting timeouts, and handling exceptions.
 - **Pattern**: Modern Java approach (8+) for async pipelines and microservice communication.
 
+### ComparingApproaches.java
+Solves the same business case with two implementations: `ExecutorService + Future` and `CompletableFuture`.
+
+- **Problem**: Aggregate profile, balance, and risk from independent services.
+- **Approach A**: Manual orchestration with `ExecutorService` and per-future timeout handling.
+- **Approach B**: Declarative composition with `CompletableFuture`, timeout, and fallback.
+
+### CombinedExample.java
+Demonstrates using both abstractions together.
+
+- **ExecutorService role**: Dedicated pools for I/O-bound and CPU-bound work.
+- **CompletableFuture role**: Compose and transform async stages cleanly.
+- **Outcome**: Better resource isolation with readable orchestration.
+
+### Spring Boot Async API (Maven Project)
+Production-style async examples are available under `src/main/java/com/example/concurrency`.
+
+- `SpringBootAsyncApp`: Enables async execution and configures `appExecutor`.
+- `AsyncService`: Provides sync and async service methods.
+- `DemoController`: Exposes three endpoints to compare execution styles.
+
 ## Running the Examples
 
 ```bash
@@ -37,6 +58,26 @@ java IoBoundExecutorExample
 
 javac CompletableFutureExample.java
 java CompletableFutureExample
+
+javac ComparingApproaches.java
+java ComparingApproaches
+
+javac CombinedExample.java
+java CombinedExample
+```
+
+## Running Spring Boot
+
+```bash
+mvn spring-boot:run
+```
+
+Then test:
+
+```bash
+curl "http://localhost:8080/demo/sync?id=42"
+curl "http://localhost:8080/demo/async?id=42"
+curl "http://localhost:8080/demo/combined?id=42"
 ```
 
 ## Key Concepts
@@ -55,5 +96,5 @@ java CompletableFutureExample
 
 ## Requirements
 
-- Java 8+
-- No external dependencies (pure Java Standard Library)
+- Java 8+ for standalone `.java` examples
+- Java 17+ and Maven 3.9+ for Spring Boot examples
